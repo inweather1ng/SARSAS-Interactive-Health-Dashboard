@@ -22,7 +22,7 @@ import streamlit.components.v1 as components
 st.title("Auburn Ravine Dashboard: SARSAS data hub")
 st.header("This dashboard visualizes Data for the auburn ravine to see trends for months")
 master=pd.read_csv("data.csv")
-
+master['Date']=pd.to_datetime(master['Date'])
 st.markdown(
     """
 <style>
@@ -186,6 +186,54 @@ elif selected_tab=="Parameter deep dive":
     site=master[master['Site']==site]
     site=site.copy()
     site.sort_values('Date')
-      
+        
+    fig4=px.scatter(
+            site,
+            x=site['Date'],
+            y=site['DO'],
+            labels={"Date":"Date","DO":"DO"}
+        )
+    fig4.update_traces(
+    marker=dict(color="#8B4513",opacity=1,size=16,symbol="circle")
+
+        )
+    fig4.update_layout(
+    yaxis_range=[4,11],
+    xaxis=dict(tickformat="%m/%d/%Y"),
+    shapes=[
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=4,y1=5,fillcolor="red",opacity=0.5,layer="below",line_width=0),
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=5,y1=7,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=7,y1=11,fillcolor="green",opacity=0.5,layer="below",line_width=0)
+
+        ]
+        )
+    chart=st.plotly_chart(fig4,use_container_width=True,selection_mode="points",key=f"{x} DO",on_select='rerun')
+
+    if chart and chart.get('selection',{}).get('points'):
+        point=chart['selection']['points'][0]
+        if point.get('y')<7:
+            do_healthy="stressed"
+        else:
+            do_healthy="healthy"
+        st.info(f"Date: {point.get('x')}, Dissolved Oxygen level: {point.get('y')}, {do_healthy}")
+    st.markdown("""**Dissolved Oxygen**
+
+What it measures: The amount of gaseous oxygen dissolved in the water, essential for fish and aquatic organisms to breathe.
+
+Why it matters: As water temperature rises, its capacity to hold oxygen drops. Low DO indicates organic pollution, excessive algae decomposition, or stagnant water.
+
+Thresholds:
+
+Healthy: > 7.0 mg/L (Supports thriving aquatic life and salmonid requirements)
+
+Moderate Stress: 5.0 to 7.0 mg/L
+
+Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)
+
+
+
+
+
+""")
         
   
