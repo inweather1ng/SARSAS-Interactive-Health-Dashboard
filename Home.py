@@ -190,7 +190,7 @@ elif selected_tab=="Parameter deep dive":
     fig4=px.scatter(
             site,
             x=site['Date'],
-            y=site['DO'],
+            y=site['Dissolved_Oxygen_ppm'],
             labels={"Date":"Date","DO":"Dissolved_Oxygen_ppm"}
         )
     fig4.update_traces(
