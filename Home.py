@@ -83,12 +83,12 @@ if selected_tab == "Overview":
                     "Tolerable" if latest_do >= 5 and latest_do < 7 else "Stressed"
                 )
             )
-            color = (
+          color = (
             "normal"
             if latest_do >= 7
             else ("off" if latest_do >= 5 and latest_do < 7 else "inverse")
             )
-            st.metric(
+          st.metric(
             label="Dissolved Oxygen",
             value=f"{latest_do} mg/L",
             delta=do_healthy,
@@ -96,7 +96,7 @@ if selected_tab == "Overview":
             )
 
       with col2:
-            cond_healthy = (
+          cond_healthy = (
             "Healthy <300 "
                 if latest_cond <= 300
                 else (
@@ -105,7 +105,7 @@ if selected_tab == "Overview":
                     else "Stressed(>500)"
                 )
             )
-            color2 = (
+          color2 = (
                 "normal"
                 if latest_cond <= 300
                 else (
@@ -114,60 +114,60 @@ if selected_tab == "Overview":
                     else "inverse"
                 )
             )
-            st.metric(
+          st.metric(
                 label="Conductivity",
                 value=f"{latest_cond} µS/cm",
                 delta=cond_healthy,
                 delta_color=color2,
             )
       with col3:
-            ph_healthy = (
+          ph_healthy = (
                 "Normal: 6.5-8.5"
                 if latest_ph >= 6.5 and latest_ph<=8.5
                 else (
                     "Alkali" if latest_ph >= 8.5  else "Acidic"
                 )
             )
-            color = (
+          color = (
                 "normal"
                 if latest_ph >= 6.5 and latest_ph<=8.5
                 else "inverse"
             )
-            st.metric(
+          st.metric(
                 label="PH",
                 value=f"{latest_ph}",
                 delta=ph_healthy,
                 delta_color=color,
             )
       with col4:
-            t_healthy = (
+          t_healthy = (
                 "Clear <10NTU"
                 if latest_turbidity <=10
                 else (
                     "Cloudy" if latest_turbidity <= 50  else "Opaque"
                 )
             )
-            color = (
+          color = (
                 "normal"
                 if latest_turbidity <= 10
                 else ("off" if latest_turbidity <= 50  else "inverse")
             )
-            st.metric(
+          st.metric(
                 label="Turbidity",
                 value=f"{latest_turbidity} NTU",
                 delta=t_healthy,
                 delta_color=color,
             )
       with col5:
-            temp_healthy=(
+          temp_healthy=(
                 "Healthy For Salmon Spawning"
                 if latest_temp>=0 and latest_temp<=13.5
                 else("Too warm for spawning" if latest_temp<18 else "Unhealthy")
             )
-            color=(
+          color=(
                 "normal"if latest_temp>=0 and latest_temp<=13.5 else"inverse"
             )
-            st.metric(
+          st.metric(
                 label="Water temperature",
                 value=f"{latest_temp} degrees celsius",
                 delta=temp_healthy,
