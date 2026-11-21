@@ -191,7 +191,7 @@ elif selected_tab=="Parameter deep dive":
             site,
             x=site['Date'],
             y=site['DO'],
-            labels={"Date":"Date","Dissolved_Oxygen_ppm":"DO"}
+            labels={"Date":"Date","DO":"Dissolved_Oxygen_ppm"}
         )
     fig4.update_traces(
     marker=dict(color="#8B4513",opacity=1,size=16,symbol="circle")
