@@ -174,6 +174,18 @@ if selected_tab == "Overview":
                 delta=temp_healthy,
                 delta_color=color
             )
+elif selected_tab=="Parameter deep dive":
+    x = st.selectbox(label="Select a site",options=master['Site'].unique(),key="deep_dive_site")
+    if st.session_state.pop("scroll_to_top", False):
+        components.html("""<script>
+            const main = window.parent.document.querySelector('[data-testid="stMain"]');
+            if (main) { main.scrollTo(0, 0); }
+            window.parent.scrollTo(0, 0);
+        </script>""", height=0)
+    site=x
+    site=master[master['Site']==site]
+    site=site.copy()
+    site.sort_values('Date')
       
         
   
