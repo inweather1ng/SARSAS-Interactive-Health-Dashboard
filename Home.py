@@ -235,6 +235,53 @@ Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)
 
 
 """)
+        fig5=px.scatter(
+            site,
+            x=site['Date'],
+            y=site['Conductivity'],
+            labels={"Date":"Date","Conductivity":"Conductivity"}
+        )
+    fig5.update_traces(marker=dict(color="#8B4513",opacity=1,size=16,symbol="circle")
+
+        )
+    fig5.update_layout(
+    yaxis_range=[0,600],
+    xaxis=dict(tickformat="%m/%d/%Y"),
+    shapes=[
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=300,fillcolor="green",opacity=0.5,layer="below",line_width=0),
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=300,y1=500,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=500,y1=600,fillcolor="red",opacity=0.5,layer="below",line_width=0)
+
+        ]
+        )
+    chart=st.plotly_chart(fig5,use_container_width=True,selection_mode="points",key=f"{x} SPC",on_select="rerun")
+
+    if chart and chart.get('selection',{}).get('points'):
+        point=chart['selection']['points'][0]
+        if point.get('y')>300:
+            spc_healthy="High"
+        else:
+            spc_healthy="Healthy"
+        st.info(f"Date: {point.get('x')}, Conductivity level: {point.get('y')}, {spc_healthy}")
+    st.markdown("""**Electrical Conductivity or Specific Conductance**
+    
+What it measures: The ability of water to pass an electrical current, directly proportional to the concentration of dissolved ions (salts, minerals, and urban runoff pollutants).
+
+Why it matters: High conductivity spikes during dry weather can indicate illicit discharges, failing septic systems, or excessive road salt/fertilizer wash.
+
+Thresholds:
+
+🟩Natural Baseline: 100 to 300 µS/cm (Typical for Sierra foothill-fed valley streams)
+
+🟨Elevated Urban Impact: 300 to 500 µS/cm
+
+🟥Significant Runoff Pollution: > 500 µS/cm
+
+
+
+
+
+""",unsafe_allow_html=False)
     
         
   
