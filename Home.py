@@ -235,7 +235,7 @@ Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)
 
 
 """)
-        fig5=px.scatter(
+    fig5=px.scatter(
             site,
             x=site['Date'],
             y=site['Conductivity'],
