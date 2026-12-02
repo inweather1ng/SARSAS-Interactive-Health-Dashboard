@@ -33,7 +33,7 @@ st.html("""
         }
     </style>
 """)
-with st.container(key="colored-box):
+with st.container(key="colored-box"):
     st.title("Auburn Ravine Dashboard: SARSAS data hub")
 st.header("This dashboard visualizes Data for the auburn ravine to see trends over time")
 master=pd.read_csv("data.csv")
