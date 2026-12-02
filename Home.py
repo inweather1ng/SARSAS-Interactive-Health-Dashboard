@@ -499,7 +499,7 @@ elif selected_tab == "Comparative analysis":
     y1=y1.sort_values(['Date'])
     y2=site2[["Date",param]]
     y2=y2.sort_values(['Date'])
-    sns.lineplot(data=y1,x='Date',y=param,marker="o",color="blue",ax=ax,label=site1.iloc[-1]['Site')
+    sns.lineplot(data=y1,x='Date',y=param,marker="o",color="blue",ax=ax,label=site1.iloc[-1]['Site'])
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     
     if param=="Dissolved_Oxygen_ppm":
