@@ -20,7 +20,7 @@ from email.message import EmailMessage
 from profanity_check import predict,predict_prob
 import streamlit.components.v1 as components
 st.title("Auburn Ravine Dashboard: SARSAS data hub")
-st.header("This dashboard visualizes Data for the auburn ravine to see trends for months")
+st.header("This dashboard visualizes Data for the auburn ravine to see trends over time")
 master=pd.read_csv("data.csv")
 master['Date']=pd.to_datetime(master['Date'])
 st.markdown(
@@ -200,7 +200,9 @@ if selected_tab == "Overview":
       latest_ph = latest_row["pH"]
       latest_turbidity=latest_row["Turbidity_NTU"]
       latest_do=latest_row['Dissolved_Oxygen_ppm']
-      st.header(f"Most recent data for {site} site")
+      latest_month = latest_row["Date"].dt.month
+      latest_year = latest_row]"Date"].dt.year
+      st.header(f"Data for {site} site as of {latest_month}, {latest_year}")
       col1, col2, col3, col4,col5 = st.columns(5)
       with col1:
           do_healthy = (
