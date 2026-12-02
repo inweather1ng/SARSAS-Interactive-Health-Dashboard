@@ -22,7 +22,7 @@ import streamlit.components.v1 as components
 st.html("""
     <style>
         .st-key-colored-box {
-            background-color: #0066ff;
+            background-color: #0096ff;
             border: 4px solid #aa0000;
             border-radius: 10px;
             padding: 20px;
