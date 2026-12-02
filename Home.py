@@ -645,8 +645,8 @@ elif selected_tab == "Comparative analysis":
             ax.axhspan(6.5,8.5,color="green")
             ax.axhspan(8.5,9,color="red")
         elif param=="Conductivity":
-            ax.set_ylim(100,400)
-            ax1.set_ylim(100,400)
+            ax.set_ylim(0,400)
+            ax1.set_ylim(0,400)
             ax.axhspan(0,200,color="green")
             ax.axhspan(200,400,color="yellow")
         elif param=="Turbidity_NTU":
