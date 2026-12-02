@@ -19,7 +19,22 @@ import smtplib
 from email.message import EmailMessage
 from profanity_check import predict,predict_prob
 import streamlit.components.v1 as components
-st.title("Auburn Ravine Dashboard: SARSAS data hub")
+st.html("""
+    <style>
+        .st-key-colored-box {
+            background-color: #0000ff;
+            border: 4px solid #aa0000;
+            border-radius: 10px;
+            padding: 20px;
+        }
+        /* Optional: Change text color inside the container */
+        .st-key-colored-box p {
+            color: #1f2937;
+        }
+    </style>
+""")
+with st.container(key="colored-box):
+    st.title("Auburn Ravine Dashboard: SARSAS data hub")
 st.header("This dashboard visualizes Data for the auburn ravine to see trends over time")
 master=pd.read_csv("data.csv")
 master['Date']=pd.to_datetime(master['Date'])
