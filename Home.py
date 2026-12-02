@@ -629,9 +629,9 @@ Alkaline Warning: > 8.5""")
 elif selected_tab=="Correlation analysis":
     st.title("Correlation analysis between parameters")
     x=st.multiselect(
-        label="Select two parameters to compare",options={"DO":"DO",
-                                                        "SPC":"SPC","Turbidity":"Turbidity","PH":"PH","Water Temp":"Water Temp","Air Temp":"Air Temp"
-                                                          },max_selections=2,default=["DO","Water Temp"]
+        label="Select two parameters to compare",options={"Dissolved_Oxygen_ppm":"Dissolved_Oxygen_ppm","Temperature_C":"Temperature_C",
+                                                        "Conductivity":"Conductivity","Turbidity_NTU":"Turbidity_NTU","pH":"pH",
+                                                          },max_selections=2,default=["Dissolved_Oxygen_ppm","Temperature_C"]
     )
     if len(x)!=2:
         st.warning("Please select 2 parameters")
