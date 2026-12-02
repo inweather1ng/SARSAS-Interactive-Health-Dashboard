@@ -186,7 +186,86 @@ elif selected_tab=="Parameter deep dive":
     site=master[master['Site']==site]
     site=site.copy()
     site.sort_values('Date')
+    fig=px.scatter(
+        site,
+        x=site['Date'],
+        y=site['Temperature_C'],
+        labels={"Date":"Date","Temperature_C":"Temperature_C"}
+    )
+    fig.update_traces(marker=dict(color="#8B4513",opacity=1,size=16,symbol="circle")
+                     
+                     )
+    fig.update_layout(
+            yaxis_range=[10,30],
+            xaxis=dict(tickformat="%m/%d/%Y"),
+            shapes=[
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=10,y1=13,fillcolor="#005500",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=13,y1=14,fillcolor="#00AA00",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=14,y1=16,fillcolor="#00DE00",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=16,y1=18,fillcolor="#00FF00",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=18,y1=21,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=21,y1=30,fillcolor="red",opacity=0.5,layer="below",line_width=0)
+
+            ]
+        )
+    chart=st.plotly_chart(fig,use_container_width=True,selection_mode="points",key=f"{site} Water Temperature",on_select="rerun")
+
+    if chart and chart.get('selection',{}).get('points'):
+        point=chart['selection']['points'][0]
+        if point.get('y')>20:
+            temp_healthy="Too warm for Salmon survival"
         
+        elif point.get('y')>16:
+            temp_healthy="Upper limit for Juveniles"
+        else:
+            if point.get('y')>14:
+                temp_healthy="Helathy for spawning"
+            elif point.get('y')<14:
+                temp_healthy="Healthy for Salmon egg incubation period"
+        st.info(f"Date: {point.get('x')} Water Temperature: {point.get('y')}, {temp_healthy}")
+    st.markdown("""**Water Temperature**
+    
+
+What it measures: The thermal condition of the water body.
+
+Why it matters: Temperature controls metabolic rates in aquatic life and directly dictates Dissolved Oxygen saturation levels. Elevated temperatures often result from lack of riparian tree canopy or warm urban stormwater runoff.
+
+Thresholds:
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="min-width: 16px; height: 16px; background-color: rgba(0, 85, 0, 0.5); border: 1px solid #005500; border-radius: 3px; display: inline-block;"></span>
+        <span><strong>Salmon egg incubation:</strong> &lt; 13.0°C</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="min-width: 16px; height: 16px; background-color: rgba(0, 170, 0, 0.5); border: 1px solid #005500; border-radius: 3px; display: inline-block;"></span>
+        <span><strong>Salmon Spawning:</strong> &lt; 14.0°C</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="min-width: 16px; height: 16px; background-color: rgba(0, 222, 0, 0.5); border: 1px solid #005500; border-radius: 3px; display: inline-block;"></span>
+        <span><strong>Juvenile Salmon:</strong> &lt; 16.0°C</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="min-width: 16px; height: 16px; background-color: rgba(0, 255, 0, 0.5); border: 1px solid #005500; border-radius: 3px; display: inline-block;"></span>
+        <span><strong>Adult Salmon:</strong> &lt; 18.0°C</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="min-width: 16px; height: 16px; background-color: rgba(255, 255, 0, 0.5); border: 1px solid #005500; border-radius: 3px; display: inline-block;"></span>
+        <span><strong>Stressful:</strong>18.0 - 21.0°C</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <span style="min-width: 16px; height: 16px; background-color: rgba(255, 8.585, 0, 0.5); border: 1px solid #005500; border-radius: 3px; display: inline-block;"></span>
+        <span><strong>Too Warm For Salmon:</strong> &gt; 21.0°C</span>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+""",unsafe_allow_html=True)    
     fig4=px.scatter(
             site,
             x=site['Date'],
@@ -282,6 +361,121 @@ Thresholds:
 
 
 """,unsafe_allow_html=False)
+    st.space("small")
+    fig6=px.scatter(
+    site,
+    x=site['Date'],
+    y=site['pH'],
+    labels={"Date":"Date","pH":"pH"}
+        )
+    fig6.update_traces(marker=dict(color="#8B4513",opacity=1,size=16,symbol="circle")
+
+        )
+    fig6.update_layout(
+    yaxis_range=[4,10],
+    xaxis=dict(tickformat="%m/%d/%Y"),
+    shapes=[
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=4,y1=6.5,fillcolor="red",opacity=0.5,layer="below",line_width=0),
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=6.5,y1=8.5,fillcolor="green",opacity=0.5,layer="below",line_width=0),
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=8.5,y1=10,fillcolor="red",opacity=0.5,layer="below",line_width=0)
+
+        ]
+        )
+    chart=st.plotly_chart(fig6,use_container_width=True,selection_mode="points",key=f"{x} PH",on_select="rerun")
+
+    if chart and chart.get('selection',{}).get('points'):
+        point=chart['selection']['points'][0]
+        if point.get('y')<6.5:
+            ph_healthy="acidic"
+        
+        elif point.get('y')>8.5:
+            ph_healthy="Alkali"
+        else:
+            ph_healthy="healthy"
+        st.info(f"Date: {point.get('x')} PH: {point.get('y')}, {ph_healthy}")
+    st.markdown("""**PH:**
+
+What it measures: The logarithmic measure of hydrogen ion concentration, indicating how acidic or basic the water is on a scale of 0 to 14.
+
+Why it matters: Extreme pH levels (too acidic or too basic) can release toxic heavy metals from sediments into the water column and damage fish gills.
+
+Thresholds:
+
+🟩 Healthy Basin Standard: 6.5 to 8.5 (Central Valley Regional Water Quality Control Board standard for inland surface waters)
+
+🟥Acidic Warning: < 6.5
+
+🟥Alkaline Warning: > 8.5
+
+
+
+
+
+
+
+""",unsafe_allow_html=False)
+    st.space("small")
+        
+    fig7=px.scatter(
+        site,
+        x=site['Date'],
+        y=site['Turbidity_NTU'],
+        labels={"Date":"Date","Turbidity_NTU":"Turbidity_NTU"}
+        )
+    fig7.update_traces(marker=dict(color="#8B4513",opacity=1,size=16,symbol="circle")
+
+        )
+    fig7.update_layout(
+    yaxis_range=[0,100],
+    xaxis=dict(tickformat="%m/%d/%Y"),
+        shapes=[
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=10,fillcolor="green",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=10,y1=50,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=50,y1=100,fillcolor="red",opacity=0.5,layer="below",line_width=0)
+
+            ]
+        )
+    chart=st.plotly_chart(fig7,use_container_width=True,selection_mode="points",key="{x} Turbidity",on_select="rerun")
+
+    if chart and chart.get('selection',{}).get('points'):
+        point=chart['selection']['points'][0]
+        if point.get('y')>50:
+            turb_healthy="Turbid"
+        
+        elif point.get('y')>10:
+            turb_healthy="medium"
+        else:
+            turb_healthy="healthy"
+        st.info(f"Date: {point.get('x')} Turbidity: {point.get('y')}, {turb_healthy}")
+    st.markdown("""**Turbidity**
+
+*What it measures:* Water clarity and the amount of suspended sediments (soil, silt, organic matter, and microscopic organisms) scattering light.
+
+Why it matters: High turbidity blocks sunlight needed by aquatic plants and can clog fish gills or smother benthic macroinvertebrate habitats.
+
+Thresholds:
+
+🟩 Clear / Base Flow: < 10 NTU
+
+🟨 Moderate Runoff / Storm Impact: 10 to 50 NTU
+
+🟥   Heavy Erosion / Storm Event: > 50 NTU
+
+
+
+
+
+
+""",unsafe_allow_html=False)
+    st.space("small")
+        
+
+
+    
+
+
+    st.subheader("Full Data report")
+    st.dataframe(site)
     
         
   
