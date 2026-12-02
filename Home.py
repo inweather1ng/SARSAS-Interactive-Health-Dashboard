@@ -23,7 +23,7 @@ st.set_page_config(page_icon="🐟")
 st.html("""
     <style>
         .st-key-colored-box {
-            background-color: #0096ff;
+            background-color: #00AAff;
             border: 4px solid #aa0000;
             border-radius: 10px;
             padding: 20px;
@@ -36,7 +36,7 @@ st.html("""
 """)
 with st.container(key="colored-box"):
     st.title("Auburn Ravine Dashboard: SARSAS data hub")
-st.header("This dashboard visualizes Data for the auburn ravine to see trends over time")
+st.header("This dashboard visualizes Data for the Auburn Ravine to see trends over time")
 master=pd.read_csv("data.csv")
 master['Date']=pd.to_datetime(master['Date'])
 st.markdown(
