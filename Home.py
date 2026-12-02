@@ -792,6 +792,40 @@ elif selected_tab=="PDF download":
     param=st.selectbox(label="Choose a parameter",options=params,index=0)
     site=st.selectbox(label="Choose a site",options=sites,index=0)
     pdf_download(site,param)
+elif selected_tab=="Feedback":
+    st.header("Feedback or Question Portal")
+    st.write("Enter feedback as to how this dashboard can be improved or questions that are stuck in your head!")
+    with st.form(key="Form",clear_on_submit=True):
+        message=st.text_area(label="Enter Your message!")
+        submit=st.form_submit_button(label="Submit Feedback")
+        if submit:
+            if not message.strip():
+                st.error("Enter is a message")
+            else:
+                if censor(message)==-1:
+                    st.error("Message was flagged")
+                else:
+                    
+                    try:
+                        
+                        msg = EmailMessage()
+                        display="Anonymous community member"
+                        msg.set_content(f"From {display}: \n\n {message}")
+                        
+                        user_email = st.secrets['EMAIL_USER']
+                        user_pass=st.secrets['USER_PASS']
+                        adress=st.secrets['EMAIL']
+                        
+                        msg['From']=user_email
+                        msg['To']=adress
+                        print("set up path")
+                        with smtplib.SMTP_SSL('smtp.gmail.com',465) as smtp:
+                            smtp.login(user_email,user_pass)
+                            
+                            smtp.send_message(msg)
+                        st.success("Submitted and Registered")
+                    except Exception as e:
+                        st.error(f"Encountered {e} while sending message")
     
 
 
