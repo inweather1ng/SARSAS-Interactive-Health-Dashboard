@@ -491,66 +491,67 @@ elif selected_tab == "Comparative analysis":
 
     )
     sites=st.multiselect("choose 2 sites",master['Site'].unique(),max_selections=2,default=['Auburn North','Auburn WWTP'])
-    site1=master[master['Site']==sites[0]]
-    site2=master[master['Site']==sites[1]]
-    fig,ax=plt.subplots()
-    ax1=ax.twinx()
-    y1=site1[["Date",param]]
-    y1=y1.sort_values(['Date'])
-    y2=site2[["Date",param]]
-    y2=y2.sort_values(['Date'])
-    sns.lineplot(data=y1,x='Date',y=param,marker="o",color="blue",ax=ax,label=site1.iloc[-1]['Site'])
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    if len(sites)==2:
+        site1=master[master['Site']==sites[0]]
+        site2=master[master['Site']==sites[1]]
+        fig,ax=plt.subplots()
+        ax1=ax.twinx()
+        y1=site1[["Date",param]]
+        y1=y1.sort_values(['Date'])
+        y2=site2[["Date",param]]
+        y2=y2.sort_values(['Date'])
+        sns.lineplot(data=y1,x='Date',y=param,marker="o",color="blue",ax=ax,label=site1.iloc[-1]['Site'])
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     
-    if param=="Dissolved_Oxygen_ppm":
+        if param=="Dissolved_Oxygen_ppm":
             ax.set_ylim(5,11)
             ax1.set_ylim(5,11)
             ax.axhspan(5,6,color="red")
             ax.axhspan(6,7,color="yellow")
             ax.axhspan(7,11,color="green")
 
-    elif param=="pH":
+        elif param=="pH":
             ax.set_ylim(3,9)
             ax1.set_ylim(3,9)
             ax.axhspan(3,6.5,color="red")
             ax.axhspan(6.5,8.5,color="green")
             ax.axhspan(8.5,9,color="red")
-    elif param=="Conductivity":
-        ax.set_ylim(100,300)
-        ax1.set_ylim(100,300)
-        ax.axhspan(0,200,color="green")
-        ax.axhspan(200,300,color="yellow")
-    elif param=="Turbidity_NTU":
-        ax.set_ylim(0,50)
-        ax1.set_ylim(0,50)
-        ax.axhspan(0,10,color="green")
-        ax.axhspan(10,50,color="yellow")
+        elif param=="Conductivity":
+            ax.set_ylim(100,300)
+            ax1.set_ylim(100,300)
+            ax.axhspan(0,200,color="green")
+            ax.axhspan(200,300,color="yellow")
+        elif param=="Turbidity_NTU":
+            ax.set_ylim(0,50)
+            ax1.set_ylim(0,50)
+            ax.axhspan(0,10,color="green")
+            ax.axhspan(10,50,color="yellow")
         
-    elif param=="Temperature_C":
-        ax.set_ylim(10,30)
-        ax1.set_ylim(10,30)
-        ax.axhspan(10,18,color="green")
-        ax.axhspan(18,30,color="red")
+        elif param=="Temperature_C":
+            ax.set_ylim(10,30)
+            ax1.set_ylim(10,30)
+            ax.axhspan(10,18,color="green")
+            ax.axhspan(18,30,color="red")
     
-    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+        ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
 
 
     
-    sns.lineplot(data=y2,x="Date",y=param,marker="o",color="gray",ax=ax1,label=site2.iloc[-1]['Site'])
-    fig.legend()
-    st.pyplot(fig)
+        sns.lineplot(data=y2,x="Date",y=param,marker="o",color="gray",ax=ax1,label=site2.iloc[-1]['Site'])
+        fig.legend()
+        st.pyplot(fig)
     
     
-    if param=="DO":
-        dodiff = [miners_ravine.iloc[n]['DO']-dry_creek.iloc[n]['DO'] for n in range(len(miners_ravine))]
-        for idx,val in enumerate(dodiff):
-            if abs(val)>1:
-                txt="lower" if val<1 else "higher"
-                st.info(f"""There is a significant difference in DO from Miners Ravine to dry creek, miners ravine's DO is {abs(round(val,2))} {txt} during
-                {miners_ravine['Date'].iloc[idx].month_name()}""")
-            elif abs(val) > 0.5:
-                st.info(f"There is a slight difference in DO values during {miners_ravine['Date'].iloc[idx].month_name}, keep looking out for bigger changes") 
-        st.markdown("""**DO**
+        if param=="DO":
+            dodiff = [miners_ravine.iloc[n]['DO']-dry_creek.iloc[n]['DO'] for n in range(len(miners_ravine))]
+            for idx,val in enumerate(dodiff):
+                if abs(val)>1:
+                    txt="lower" if val<1 else "higher"
+                    st.info(f"""There is a significant difference in DO from Miners Ravine to dry creek, miners ravine's DO is {abs(round(val,2))} {txt} during
+                    {miners_ravine['Date'].iloc[idx].month_name()}""")
+                elif abs(val) > 0.5:
+                    st.info(f"There is a slight difference in DO values during {miners_ravine['Date'].iloc[idx].month_name}, keep looking out for bigger changes") 
+            st.markdown("""**DO**
 
         What it measures: The amount of gaseous oxygen dissolved in the water, essential for fish and aquatic organisms to breathe.
 
@@ -565,8 +566,8 @@ elif selected_tab == "Comparative analysis":
         Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)
 
         """)
-    elif param=="pH":
-        st.markdown("""**PH: **
+        elif param=="pH":
+            st.markdown("""**PH: **
 
 What it measures: The logarithmic measure of hydrogen ion concentration, indicating how acidic or basic the water is on a scale of 0 to 14.
 
@@ -580,8 +581,8 @@ Acidic Warning: < 6.5
 
 Alkaline Warning: > 8.5""")
 
-    elif param=="Conductivity":
-        st.markdown("""**Electrical Conductivity or Specific Conductance**
+        elif param=="Conductivity":
+            st.markdown("""**Electrical Conductivity or Specific Conductance**
             
         What it measures: The ability of water to pass an electrical current, directly proportional to the concentration of dissolved ions (salts, minerals, and urban runoff pollutants).
         
@@ -596,8 +597,8 @@ Alkaline Warning: > 8.5""")
         Significant Runoff Pollution: > 500 µS/cm""")
 
 
-    elif param=="Turbidity_NTU":
-        st.markdown("""**Turbidity**
+        elif param=="Turbidity_NTU":
+            st.markdown("""**Turbidity**
         
         *What it measures:* Water clarity and the amount of suspended sediments (soil, silt, organic matter, and microscopic organisms) scattering light.
         
@@ -611,8 +612,8 @@ Alkaline Warning: > 8.5""")
         
         Heavy Erosion / Storm Event: > 50 NTU""")
         
-    elif param=="Temperature_C":
-        st.markdown("""**Water Temperature**
+        elif param=="Temperature_C":
+            st.markdown("""**Water Temperature**
        
        What it measures: The thermal condition of the water body.
        
