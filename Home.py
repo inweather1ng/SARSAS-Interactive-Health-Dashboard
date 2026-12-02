@@ -504,9 +504,9 @@ elif selected_tab == "Comparative analysis":
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     
         if param=="Dissolved_Oxygen_ppm":
-            ax.set_ylim(5,11)
-            ax1.set_ylim(5,11)
-            ax.axhspan(5,6,color="red")
+            ax.set_ylim(4,11)
+            ax1.set_ylim(4,11)
+            ax.axhspan(4,6,color="red")
             ax.axhspan(6,7,color="yellow")
             ax.axhspan(7,11,color="green")
 
