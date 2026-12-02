@@ -490,7 +490,7 @@ elif selected_tab == "Comparative analysis":
         
 
     )
-    sites=st.multiselect("choose 2 sites",master['Site'].unique(),max_selections=2)
+    sites=st.multiselect("choose 2 sites",master['Site'].unique(),max_selections=2,default=0)
     site1=master[master['Site']==sites[0]]
     site2=master[master['Site']==sites[1]]
     fig,ax=plt.subplots()
