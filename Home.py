@@ -201,7 +201,7 @@ if selected_tab == "Overview":
       latest_turbidity=latest_row["Turbidity_NTU"]
       latest_do=latest_row['Dissolved_Oxygen_ppm']
       latest_month = latest_row["Date"].dt.month
-      latest_year = latest_row]"Date"].dt.year
+      latest_year = latest_row["Date"].dt.year
       st.header(f"Data for {site} site as of {latest_month}, {latest_year}")
       col1, col2, col3, col4,col5 = st.columns(5)
       with col1:
