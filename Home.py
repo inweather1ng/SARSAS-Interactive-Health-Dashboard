@@ -528,9 +528,9 @@ elif selected_tab == "Comparative analysis":
             ax.axhspan(10,50,color="yellow")
         
         elif param=="Temperature_C":
-            ax.set_ylim(10,30)
-            ax1.set_ylim(10,30)
-            ax.axhspan(10,18,color="green")
+            ax.set_ylim(0,30)
+            ax1.set_ylim(0,30)
+            ax.axhspan(0,18,color="green")
             ax.axhspan(18,30,color="red")
     
         ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
