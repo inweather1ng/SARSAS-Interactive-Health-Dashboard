@@ -202,7 +202,7 @@ if selected_tab == "Overview":
       latest_do=latest_row['Dissolved_Oxygen_ppm']
       latest_month = latest_row["Date"].month_name()
       latest_year = latest_row["Date"].year
-      st.header(f"{site} site: {latest_month} {latest_year}")
+      st.header(f"{site} site-{latest_month} {latest_year}")
       col1, col2, col3, col4,col5 = st.columns(5)
       with col1:
           do_healthy = (
