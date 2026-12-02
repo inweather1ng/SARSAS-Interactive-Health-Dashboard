@@ -476,6 +476,159 @@ Thresholds:
 
     st.subheader("Full Data report")
     st.dataframe(site)
+elif selected_tab == "Comparative analysis":
+    st.subheader("Comparative Parameter analysis")
+    param=st.selectbox(
+        label="Select a parameter",
+        options={
+            "Dissolved_Oxygen_ppm":"Dissolved_Oxygen_ppm",
+            "Conductivity":"Conductivity",
+            "pH":"pH",
+            "Turbidity"_NTU:"Turbidity_NTU",
+            "Temperature_C":"Temperature_C"
+        },
+        index=0
+
+    )
+    sites=st.multiselect("choose 2 sites",master['Site'].unique(),index=0,max_selections=2)
+    site1=master[master['Site']==sites[0]]
+    site2=master[master['Site']==sites[1]]
+    fig,ax=plt.subplots()
+    ax1=ax.twinx()
+    y1=site1[["Date",param]]
+    y1=y1.sort_values(['Date'])
+    y2=site2[["Date",param]]
+    y2=y2.sort_values(['Date'])
+    sns.lineplot(data=y1,x='Date',y=param,marker="o",color="blue",ax=ax,label=site1.iloc[-1]['Site')
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    
+    if param=="Dissolved_Oxygen_ppm":
+            ax.set_ylim(5,11)
+            ax1.set_ylim(5,11)
+            ax.axhspan(5,6,color="red")
+            ax.axhspan(6,7,color="yellow")
+            ax.axhspan(7,11,color="green")
+
+    elif param=="pH":
+            ax.set_ylim(3,9)
+            ax1.set_ylim(3,9)
+            ax.axhspan(3,6.5,color="red")
+            ax.axhspan(6.5,8.5,color="green")
+            ax.axhspan(8.5,9,color="red")
+    elif param=="Conductivity":
+        ax.set_ylim(100,300)
+        ax1.set_ylim(100,300)
+        ax.axhspan(0,200,color="green")
+        ax.axhspan(200,300,color="yellow")
+    elif param=="Turbidity_NTU":
+        ax.set_ylim(0,50)
+        ax1.set_ylim(0,50)
+        ax.axhspan(0,10,color="green")
+        ax.axhspan(10,50,color="yellow")
+        
+    elif param=="Temperature_C":
+        ax.set_ylim(10,30)
+        ax1.set_ylim(10,30)
+        ax.axhspan(10,18,color="green")
+        ax.axhspan(18,30,color="red")
+    
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+
+
+    
+    sns.lineplot(data=y2,x="Date",y=param,marker="o",color="gray",ax=ax1,label=site2.iloc[-1]['Site'])
+    fig.legend()
+    st.pyplot(fig)
+    
+    
+    if param=="DO":
+        dodiff = [miners_ravine.iloc[n]['DO']-dry_creek.iloc[n]['DO'] for n in range(len(miners_ravine))]
+        for idx,val in enumerate(dodiff):
+            if abs(val)>1:
+                txt="lower" if val<1 else "higher"
+                st.info(f"""There is a significant difference in DO from Miners Ravine to dry creek, miners ravine's DO is {abs(round(val,2))} {txt} during
+                {miners_ravine['Date'].iloc[idx].month_name()}""")
+            elif abs(val) > 0.5:
+                st.info(f"There is a slight difference in DO values during {miners_ravine['Date'].iloc[idx].month_name}, keep looking out for bigger changes") 
+        st.markdown("""**DO**
+
+        What it measures: The amount of gaseous oxygen dissolved in the water, essential for fish and aquatic organisms to breathe.
+
+        Why it matters: As water temperature rises, its capacity to hold oxygen drops. Low DO indicates organic pollution, excessive algae decomposition, or stagnant water.
+
+        Thresholds:
+
+        Healthy: > 7.0 mg/L (Supports thriving aquatic life and salmonid requirements)
+
+        Moderate Stress: 5.0 to 7.0 mg/L
+
+        Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)
+
+        """)
+    elif param=="pH":
+        st.markdown("""**PH: **
+
+What it measures: The logarithmic measure of hydrogen ion concentration, indicating how acidic or basic the water is on a scale of 0 to 14.
+
+Why it matters: Extreme pH levels (too acidic or too basic) can release toxic heavy metals from sediments into the water column and damage fish gills.
+
+Dry Creek Thresholds:
+
+Healthy Basin Standard: 6.5 to 8.5 (Central Valley Regional Water Quality Control Board standard for inland surface waters)
+
+Acidic Warning: < 6.5
+
+Alkaline Warning: > 8.5""")
+
+    elif param=="Conductivity":
+        st.markdown("""**Electrical Conductivity or Specific Conductance**
+            
+        What it measures: The ability of water to pass an electrical current, directly proportional to the concentration of dissolved ions (salts, minerals, and urban runoff pollutants).
+        
+        Why it matters: High conductivity spikes during dry weather can indicate illicit discharges, failing septic systems, or excessive road salt/fertilizer wash.
+        
+        Dry Creek Thresholds:
+        
+        Natural Baseline: 100 to 300 µS/cm (Typical for Sierra foothill-fed valley streams)
+        
+        Elevated Urban Impact: 300 to 500 µS/cm
+        
+        Significant Runoff Pollution: > 500 µS/cm""")
+
+
+    elif param=="Turbidity_NTU":
+        st.markdown("""**Turbidity**
+        
+        *What it measures:* Water clarity and the amount of suspended sediments (soil, silt, organic matter, and microscopic organisms) scattering light.
+        
+        Why it matters: High turbidity blocks sunlight needed by aquatic plants and can clog fish gills or smother benthic macroinvertebrate habitats.
+        
+        Dry Creek Thresholds:
+        
+        Clear / Base Flow: < 10 NTU
+        
+        Moderate Runoff / Storm Impact: 10 to 50 NTU
+        
+        Heavy Erosion / Storm Event: > 50 NTU""")
+        
+    elif param=="Temperature_C":
+        st.markdown("""**Water Temperature**
+       
+       What it measures: The thermal condition of the water body.
+       
+       Why it matters: Temperature controls metabolic rates in aquatic life and directly dictates Dissolved Oxygen saturation levels. Elevated temperatures often result from lack of riparian tree canopy or warm urban stormwater runoff.
+       
+       Dry Creek Thresholds:
+       
+       Optimal Coldwater Habitat: < 18.0°C (64.4°F)
+       
+       Elevated Stress Zone: 18.0°C – 21.0°C
+       
+       High Thermal Stress: > 21.0°C (Significantly reduces oxygen-holding capacity)""")
+    
+
+
+    
     
         
   
