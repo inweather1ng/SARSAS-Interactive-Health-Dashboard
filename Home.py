@@ -626,6 +626,42 @@ Alkaline Warning: > 8.5""")
        Elevated Stress Zone: 18.0°C – 21.0°C
        
        High Thermal Stress: > 21.0°C (Significantly reduces oxygen-holding capacity)""")
+elif selected_tab=="Correlation analysis":
+    st.title("Correlation analysis between parameters")
+    x=st.multiselect(
+        label="Select two parameters to compare",options={"DO":"DO",
+                                                        "SPC":"SPC","Turbidity":"Turbidity","PH":"PH","Water Temp":"Water Temp","Air Temp":"Air Temp"
+                                                          },max_selections=2,default=["DO","Water Temp"]
+    )
+    if len(x)!=2:
+        st.warning("Please select 2 parameters")
+    if len(x)==2:
+        p1,p2=x            
+
+        fig2,ax2=plt.subplots()
+        sns.scatterplot(data=master,x=p1,y=p2,hue="Site Name",ax=ax2)
+        st.pyplot(fig2)
+        correlation = master[p1].corr(master[p2])
+        
+
+        
+        if abs(correlation)>0.7:
+            txt="Strong"
+        elif abs(correlation)>0.4:
+            txt="medium"
+        else:
+            txt="weak"
+
+        if correlation<0:
+            sign="Negative"
+        else:
+            sign="Positive"
+
+        col1=st.columns(1)
+        st.info("Small sample size, correlations may not represent actual relationships")
+        with col1:
+            st.metric(value=correlation,label="Correlation coefficient(r) for miners ravine site",delta=txt+","+sign,delta_color="normal" if abs(correlation)>0.7 else "inverse")
+
     
 
 
