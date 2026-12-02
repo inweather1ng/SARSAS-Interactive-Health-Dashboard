@@ -484,7 +484,7 @@ elif selected_tab == "Comparative analysis":
             "Dissolved_Oxygen_ppm":"Dissolved_Oxygen_ppm",
             "Conductivity":"Conductivity",
             "pH":"pH",
-            "Turbidity"_NTU:"Turbidity_NTU",
+            "Turbidity_NTU":"Turbidity_NTU",
             "Temperature_C":"Temperature_C"
         },
         index=0
