@@ -19,6 +19,7 @@ import smtplib
 from email.message import EmailMessage
 from profanity_check import predict,predict_prob
 import streamlit.components.v1 as components
+st.set_page_config(page_icon="🐟")
 st.html("""
     <style>
         .st-key-colored-box {
