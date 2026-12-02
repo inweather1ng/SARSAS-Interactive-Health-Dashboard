@@ -46,7 +46,133 @@ st.markdown(
 """,
     unsafe_allow_html=True,
 )
+def pdf_download(site,param):
 
+
+    if param==""or site=="":
+        st.warning("Command not recognized")
+    else:
+
+        text=[]
+
+        finaldf=master[master['Site']==site]
+        finaldf=finaldf.sort_values("Date")
+        pdf=io.BytesIO()
+        doc = SimpleDocTemplate(pdf,pagesize=letter,rightMargin=40,leftMargin=10)
+        table_data=[["Date", f"{param} Value","Evaluation"]]
+        for _,row in finaldf.iterrows():
+            date_str = row['Date']
+            val=row[param]
+            if param=="Dissolved_Oxygen_ppm":
+                status="healthy" if val>7 else "suboptimal"
+            elif param=="Conductivity":
+                status="healthy" if val<300 else "suboptimal"
+            elif param=="pH":
+                status="healthy" if val>6.5 and val<8.5 else "suboptimal"
+            elif param=="Turbidity_NTU":
+                status="healthy" if val<10 else "suboptimal"
+            else:
+                status="healthy" if val>10 and val<20 else "suboptimal"
+            table_data.append([date_str,val,status])
+        avgval = finaldf[param].mean()
+        minvl = finaldf[param].min()
+        maxvL = finaldf[param].max()
+        table_data.append(["average",round(avgval,2),""])
+        table_data.append(["minimum",round(minvl,2),""])
+        table_data.append(["maximum",round(maxvL,2),""])
+        water_data = Table(table_data,colWidths=[120,100,100])
+        water_data.setStyle(TableStyle([
+    # Header Styling
+    ('BACKGROUND', (0, 0), (-1, 0), colors.HexColor("#1A365D")), # Dark navy header
+    ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
+    ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+    ('FONTNAME', (0, 0), (-1, 0), 'Helvetica-Bold'),
+    ('BOTTOMPADDING', (0, 0), (-1, 0), 8),
+    
+    # Alternating row colors for the data rows (Rows 1 to length of data)
+    ('BACKGROUND', (0, 1), (-1, -4), colors.HexColor("#F7FAFC")), 
+    ('GRID', (0, 0), (-1, -4), 0.5, colors.lightgrey),
+    
+    # Summary Metrics Row Styling (Bottom 3 rows)
+    ('LINEABOVE', (0, -3), (-1, -3), 1.5, colors.HexColor("#1A365D")), # Solid top boundary
+    ('FONTNAME', (0, -3), (-1, -1), 'Helvetica-Bold'),
+    ('BACKGROUND', (0, -3), (-1, -1), colors.HexColor("#EDF2F7")), # Light grey summary fill
+    ('BOTTOMPADDING', (0, -3), (-1, -1), 6),
+    ]))
+
+
+        
+            
+
+        fig3,ax3=plt.subplots(figsize=(4,4))
+        sns.lineplot(data=finaldf,x="Date",y=param,marker="o")
+        ax3.tick_params(axis='x',labelsize=6)
+        ax3.set_title(f"Data report for {param} over a {len(finaldf[param])} month period for the {site} site")
+        img_buffer=io.BytesIO()
+        fig3.savefig(img_buffer,format="png",bbox_inches="tight")
+        img_buffer.seek(0)
+        if param=="DO":
+            thresholdstr="""Thresholds:
+
+        Healthy: > 7.0 mg/L (Supports thriving aquatic life and salmonid requirements)
+
+        Moderate Stress: 5.0 to 7.0 mg/L
+
+        Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)"""
+        elif param=="PH":
+            thresholdstr="""Thresholds:
+
+Healthy Basin Standard: 6.5 to 8.5 (Central Valley Regional Water Quality Control Board standard for inland surface waters)
+
+Acidic Warning: < 6.5
+
+Alkaline Warning: > 8.5"""
+        elif param=="SPC":
+            thresholdstr="""Natural Baseline: 100 to 300 µS/cm (Typical for Sierra foothill-fed valley streams)
+
+Elevated Urban Impact: 300 to 500 µS/cm
+
+Significant Runoff Pollution: > 500 µS/cm"""
+        else:
+            if param=="Turbidity":
+                thresholdstr="""Clear / Base Flow: < 10 NTU
+
+Moderate Runoff / Storm Impact: 10 to 50 NTU
+
+Heavy Erosion / Storm Event: > 50 NTU"""
+            else:
+                thresholdstr="""Optimal Coldwater Habitat: < 18.0°C (64.4°F)
+
+Elevated Stress Zone: 18.0°C – 21.0°C
+
+High Thermal Stress: > 21.0°C (Significantly reduces oxygen-holding capacity)"""
+            
+
+
+        text.append(Image(img_buffer))
+        y=len(finaldf)
+        text.append(Paragraph(f"<b>Summary of Values over a {y} Month Period</b>"))
+        text.append(Spacer(1,10))
+        text.append(water_data)
+        text.append(
+            Paragraph(f"""Thresholds for {param}:<br/>
+ {thresholdstr}""")
+        )
+
+
+        doc.build(text)
+        pdf.seek(0)
+        b=False
+        st.download_button(label="Download report",data=pdf,file_name="Report.pdf")
+        if st.button(label="View Preview"):
+            b=not b
+        if(b):
+            st.write(f"Data report for {param} over a {len(finaldf[param])} month period for the {site} site")
+            st.pyplot(fig3)
+            st.space("small")
+            st.markdown(f"Summary of values over a {y} Month Period")
+            st.dataframe(table_data)
+            st.write(thresholdstr)
 def send_alerts(data):
     alert=None
     latest=data.iloc[-1]
@@ -660,7 +786,12 @@ elif selected_tab=="Correlation analysis":
         col1=st.columns(1)
         st.info("Small sample size, correlations may not represent actual relationships")
         st.metric(value=correlation,label=f"Correlation coefficient(r) between {p1} and {p2}",delta=txt+","+sign,delta_color="normal" if abs(correlation)>0.7 else "inverse")
-
+elif selected_tab=="PDF download":
+    params=["Dissolved_Oxygen_ppm","Conductivity","Turbidity_NTU","pH","Temperature_C"]
+    sites=master['Site'].unique()
+    param=st.selectbox(label="Choose a parameter",options=params,index=0)
+    site=st.selectbox(label="Choose a site",options=sites,index=0)
+    pdf_download(site,param)
     
 
 
