@@ -107,7 +107,7 @@ def pdf_download(site,param):
         fig3,ax3=plt.subplots(figsize=(4,4))
         sns.lineplot(data=finaldf,x="Date",y=param,marker="o")
         ax3.tick_params(axis='x',labelsize=6)
-        ax3.set_title(f"Data report for {param} over a {len(finaldf[param])} month period for the {site} site")
+        ax3.set_title(f"{param} over a {len(finaldf[param])} month period for the {site} site")
         img_buffer=io.BytesIO()
         fig3.savefig(img_buffer,format="png",bbox_inches="tight")
         img_buffer.seek(0)
@@ -202,7 +202,7 @@ if selected_tab == "Overview":
       latest_do=latest_row['Dissolved_Oxygen_ppm']
       latest_month = latest_row["Date"].month_name()
       latest_year = latest_row["Date"].year
-      st.header(f"{site} site-{latest_month} {latest_year}")
+      st.header(f"{site} site - {latest_month} {latest_year}")
       col1, col2, col3, col4,col5 = st.columns(5)
       with col1:
           do_healthy = (
@@ -324,10 +324,10 @@ elif selected_tab=="Parameter deep dive":
                      
                      )
     fig.update_layout(
-            yaxis_range=[10,30],
+            yaxis_range=[0,30],
             xaxis=dict(tickformat="%m/%d/%Y"),
             shapes=[
-                dict(xref="paper",yref="y",x0=0,x1=1,y0=10,y1=13,fillcolor="#005500",opacity=0.5,layer="below",line_width=0),
+                dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=13,fillcolor="#005500",opacity=0.5,layer="below",line_width=0),
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=13,y1=14,fillcolor="#00AA00",opacity=0.5,layer="below",line_width=0),
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=14,y1=16,fillcolor="#00DE00",opacity=0.5,layer="below",line_width=0),
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=16,y1=18,fillcolor="#00FF00",opacity=0.5,layer="below",line_width=0),
@@ -405,12 +405,12 @@ Thresholds:
 
         )
     fig4.update_layout(
-    yaxis_range=[4,11],
+    yaxis_range=[4,12],
     xaxis=dict(tickformat="%m/%d/%Y"),
     shapes=[
             dict(xref="paper",yref="y",x0=0,x1=1,y0=4,y1=5,fillcolor="red",opacity=0.5,layer="below",line_width=0),
             dict(xref="paper",yref="y",x0=0,x1=1,y0=5,y1=7,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
-            dict(xref="paper",yref="y",x0=0,x1=1,y0=7,y1=11,fillcolor="green",opacity=0.5,layer="below",line_width=0)
+            dict(xref="paper",yref="y",x0=0,x1=1,y0=7,y1=12,fillcolor="green",opacity=0.5,layer="below",line_width=0)
 
         ]
         )
@@ -632,11 +632,11 @@ elif selected_tab == "Comparative analysis":
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     
         if param=="Dissolved_Oxygen_ppm":
-            ax.set_ylim(4,11)
-            ax1.set_ylim(4,11)
+            ax.set_ylim(4,12)
+            ax1.set_ylim(4,12)
             ax.axhspan(4,6,color="red")
             ax.axhspan(6,7,color="yellow")
-            ax.axhspan(7,11,color="green")
+            ax.axhspan(7,12,color="green")
 
         elif param=="pH":
             ax.set_ylim(3,9)
@@ -645,15 +645,15 @@ elif selected_tab == "Comparative analysis":
             ax.axhspan(6.5,8.5,color="green")
             ax.axhspan(8.5,9,color="red")
         elif param=="Conductivity":
-            ax.set_ylim(100,300)
-            ax1.set_ylim(100,300)
+            ax.set_ylim(100,400)
+            ax1.set_ylim(100,400)
             ax.axhspan(0,200,color="green")
-            ax.axhspan(200,300,color="yellow")
+            ax.axhspan(200,400,color="yellow")
         elif param=="Turbidity_NTU":
-            ax.set_ylim(0,50)
-            ax1.set_ylim(0,50)
+            ax.set_ylim(0,75)
+            ax1.set_ylim(0,75)
             ax.axhspan(0,10,color="green")
-            ax.axhspan(10,50,color="yellow")
+            ax.axhspan(10,75,color="yellow")
         
         elif param=="Temperature_C":
             ax.set_ylim(0,30)
