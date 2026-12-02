@@ -639,7 +639,7 @@ elif selected_tab=="Correlation analysis":
         p1,p2=x            
 
         fig2,ax2=plt.subplots()
-        sns.scatterplot(data=master,x=p1,y=p2,hue="Site Name",ax=ax2)
+        sns.scatterplot(data=master,x=p1,y=p2,ax=ax2)
         st.pyplot(fig2)
         correlation = master[p1].corr(master[p2])
         
