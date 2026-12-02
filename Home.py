@@ -759,7 +759,7 @@ elif selected_tab=="Correlation analysis":
     x=st.multiselect(
         label="Select two parameters to compare",options={"Dissolved_Oxygen_ppm":"Dissolved_Oxygen_ppm","Temperature_C":"Temperature_C",
                                                         "Conductivity":"Conductivity","Turbidity_NTU":"Turbidity_NTU","pH":"pH",
-                                                          },max_selections=2,default=["Dissolved_Oxygen_ppm","Temperature_C"]
+                                                          },max_selections=2,default=["Temperature_C""Dissolved_Oxygen_ppm"]
     )
     if len(x)!=2:
         st.warning("Please select 2 parameters")
