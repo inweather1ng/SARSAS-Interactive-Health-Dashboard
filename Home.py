@@ -487,7 +487,7 @@ elif selected_tab == "Comparative analysis":
             "Turbidity_NTU":"Turbidity_NTU",
             "Temperature_C":"Temperature_C"
         },
-        index=0
+        
 
     )
     sites=st.multiselect("choose 2 sites",master['Site'].unique(),index=0,max_selections=2)
