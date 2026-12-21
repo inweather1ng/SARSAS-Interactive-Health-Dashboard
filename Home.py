@@ -327,7 +327,25 @@ elif selected_tab=="Parameter deep dive":
             window.parent.scrollTo(0, 0);
         </script>""", height=0)
     site=x
-    
+    st.write("Site picture")
+    if site=='Auburn North':
+        st.image("Auburn North.png")
+    elif site=='Auburn South':
+        st.image("2nd site.png")
+    elif site=='Stonehouse':
+        st.image("3rd site.png")
+    elif site=="North Ravine":
+        st.image("4th site.png")
+    elif site=='Millertown":
+        st.image("5th site.png")
+    elif site=='Gold Hill':
+        st.image("6th site.png")
+    elif site=="Hemphill":
+        st.image("7th site.png")
+    elif site=="McBean":
+        st.image("8th site.png")
+    elif site=="Lincoln Park Cemetery":
+        st.image("9th site.png")
     site=master[master['Site']==site]
     site=site.copy()
     site.sort_values('Date')
