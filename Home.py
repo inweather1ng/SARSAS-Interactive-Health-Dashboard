@@ -638,7 +638,9 @@ Thresholds:
 
 
     st.subheader("Full Data report")
-    st.dataframe(site)
+    x=site.copy()
+    x['Date']=x['Date'].dt.month_name()
+    st.dataframe(x)
 elif selected_tab == "Comparative analysis":
     st.subheader("Comparative Parameter analysis")
     param=st.selectbox(
