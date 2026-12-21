@@ -360,7 +360,7 @@ elif selected_tab=="Parameter deep dive":
                      )
     fig.update_layout(
             yaxis_range=[0,30],
-            xaxis=dict(tickformat="%m/%d/%Y"),
+            xaxis=dict(title="month",dtick="M1",tickformat="%b %Y"),
             shapes=[
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=13,fillcolor="#005500",opacity=0.5,layer="below",line_width=0),
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=13,y1=14,fillcolor="#00AA00",opacity=0.5,layer="below",line_width=0),
@@ -441,7 +441,7 @@ Thresholds:
         )
     fig4.update_layout(
     yaxis_range=[4,12],
-    xaxis=dict(tickformat="%m/%d/%Y"),
+    xaxis=dict(title="month",dtick="M1",tickformat="%b %Y"),
     shapes=[
             dict(xref="paper",yref="y",x0=0,x1=1,y0=4,y1=5,fillcolor="red",opacity=0.5,layer="below",line_width=0),
             dict(xref="paper",yref="y",x0=0,x1=1,y0=5,y1=7,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
@@ -488,7 +488,7 @@ Critical / Hypoxia: < 5.0 mg/L (Causes severe stress or fish kills)
         )
     fig5.update_layout(
     yaxis_range=[0,600],
-    xaxis=dict(tickformat="%m/%d/%Y"),
+    xaxis=dict(title="month",dtick="M1",tickformat="%b %Y"),
     shapes=[
             dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=300,fillcolor="green",opacity=0.5,layer="below",line_width=0),
             dict(xref="paper",yref="y",x0=0,x1=1,y0=300,y1=500,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
@@ -536,7 +536,7 @@ Thresholds:
         )
     fig6.update_layout(
     yaxis_range=[4,10],
-    xaxis=dict(tickformat="%m/%d/%Y"),
+    xaxis=dict(title="month",dtick="M1",tickformat="%b %Y"),
     shapes=[
             dict(xref="paper",yref="y",x0=0,x1=1,y0=4,y1=6.5,fillcolor="red",opacity=0.5,layer="below",line_width=0),
             dict(xref="paper",yref="y",x0=0,x1=1,y0=6.5,y1=8.5,fillcolor="green",opacity=0.5,layer="below",line_width=0),
@@ -590,7 +590,7 @@ Thresholds:
         )
     fig7.update_layout(
     yaxis_range=[0,100],
-    xaxis=dict(tickformat="%m/%d/%Y"),
+    xaxis=dict(title="month",dtick="M1",tickformat="%b %Y"),
         shapes=[
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=10,fillcolor="green",opacity=0.5,layer="below",line_width=0),
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=10,y1=50,fillcolor="yellow",opacity=0.5,layer="below",line_width=0),
