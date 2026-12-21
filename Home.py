@@ -327,6 +327,7 @@ elif selected_tab=="Parameter deep dive":
             window.parent.scrollTo(0, 0);
         </script>""", height=0)
     site=x
+    
     site=master[master['Site']==site]
     site=site.copy()
     site.sort_values('Date')
