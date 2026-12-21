@@ -336,7 +336,7 @@ elif selected_tab=="Parameter deep dive":
         st.image("3rd site.png")
     elif site=="North Ravine":
         st.image("4th site.png")
-    elif site=='Millertown":
+    elif site=="Millertown":
         st.image("5th site.png")
     elif site=='Gold Hill':
         st.image("6th site.png")
