@@ -828,7 +828,7 @@ elif selected_tab=="Correlation analysis":
             sign="Positive"
 
         col1=st.columns(1)
-        st.info("Small sample size, correlations may not represent actual relationships")
+        
         st.metric(value=correlation,label=f"Correlation coefficient(r) between {p1} and {p2}",delta=txt+","+sign,delta_color="normal" if abs(correlation)>0.7 else "inverse")
 elif selected_tab=="PDF download":
     params=["Dissolved_Oxygen_ppm","Conductivity","Turbidity_NTU","pH","Temperature_C"]
