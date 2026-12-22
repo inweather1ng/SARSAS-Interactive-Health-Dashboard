@@ -683,7 +683,7 @@ elif selected_tab == "Comparative analysis":
         
     all_sites = list(master['Site'].unique())
     # default to the 9 creek sites (users can also add Auburn WWTP / Lincoln WWTP from the dropdown)
-    default_9 = ["Auburn North","Auburn South"]
+    default_9 = ["Auburn North","Auburn South","North Ravine"]
     sites = st.multiselect("Choose 2 or more sites to compare", all_sites, default=default_9)
 
     if len(sites) >= 1:
