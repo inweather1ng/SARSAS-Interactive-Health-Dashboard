@@ -327,28 +327,41 @@ elif selected_tab=="Parameter deep dive":
             window.parent.scrollTo(0, 0);
         </script>""", height=0)
     site=x
-    st.write("Site picture")
+    
     n=False
     if site=='Gold Hill':
         n=True
+        
     if site=='Auburn North':
+        st.write("Site picture")
         st.image("Auburn North.png")
+        
     elif site=='Auburn South':
+        st.write("Site picture")
         st.image("2nd site.png")
     elif site=='Stonehouse':
+        st.write("Site picture")
         st.image("3rd site.png")
     elif site=="North Ravine":
+        st.write("Site picture")
         st.image("4th site.png")
     elif site=="Millertown":
+        st.write("Site picture")
         st.image("5th site.png")
     elif site=='Gold Hill':
+        st.write("Site picture")
         st.image("6th site.png")
     elif site=="Hemphill":
+        st.write("Site picture")
         st.image("7th site.png")
     elif site=="McBean":
+        st.write("Site picture")
         st.image("8th site.png")
     elif site=="Lincoln Park Cemetery":
+        st.write("Site picture")
         st.image("9th site.png")
+    else:
+        st.write("no pictures for this site")
     site=master[master['Site']==site]
     site=site.copy()
     site.sort_values('Date')
@@ -593,7 +606,7 @@ Thresholds:
         )
     lim=max(100,site['Turbidity_NTU'].max())
     fig7.update_layout(
-    yaxis_range=[0,100],
+    yaxis_range=[0,lim],
     xaxis=dict(title="month",dtick="M1",tickformat="%b %Y"),
         shapes=[
                 dict(xref="paper",yref="y",x0=0,x1=1,y0=0,y1=10,fillcolor="green",opacity=0.5,layer="below",line_width=0),
