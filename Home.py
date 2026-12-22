@@ -639,7 +639,7 @@ Thresholds:
 which was especially evident at the Gold Hill sampling location. The City of Auburn sites, North Ravine and
 Millertown also demonstrated relatively high turbidities. Overall turbidity returned to normal in all subsequent
 sampling events.
-        """
+        """)
     st.space("small")
         
 
