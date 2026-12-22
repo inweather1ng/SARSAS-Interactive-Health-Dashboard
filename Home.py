@@ -679,56 +679,55 @@ elif selected_tab == "Comparative analysis":
         
 
     )
-    sites=st.multiselect("choose 2 sites",master['Site'].unique(),max_selections=2,default=['Auburn North','Auburn WWTP'])
-    if len(sites)==2:
-        site1=master[master['Site']==sites[0]]
-        site2=master[master['Site']==sites[1]]
-        fig,ax=plt.subplots()
-        ax1=ax.twinx()
-        y1=site1[["Date",param]]
-        y1=y1.sort_values(['Date'])
-        y2=site2[["Date",param]]
-        y2=y2.sort_values(['Date'])
-        sns.lineplot(data=y1,x='Date',y=param,marker="o",color="blue",ax=ax,label=site1.iloc[-1]['Site'])
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     
-        if param=="Dissolved_Oxygen_ppm":
-            ax.set_ylim(4,12)
-            ax1.set_ylim(4,12)
-            ax.axhspan(4,6,color="red")
-            ax.axhspan(6,7,color="yellow")
-            ax.axhspan(7,12,color="green")
-
-        elif param=="pH":
-            ax.set_ylim(3,9)
-            ax1.set_ylim(3,9)
-            ax.axhspan(3,6.5,color="red")
-            ax.axhspan(6.5,8.5,color="green")
-            ax.axhspan(8.5,9,color="red")
-        elif param=="Conductivity":
-            ax.set_ylim(0,400)
-            ax1.set_ylim(0,400)
-            ax.axhspan(0,200,color="green")
-            ax.axhspan(200,400,color="yellow")
-        elif param=="Turbidity_NTU":
-            ax.set_ylim(0,max(75,y1['Turbidity_NTU'].max()+1))
-            ax1.set_ylim(0,max(75,y1['Turbidity_NTU'].max()+1))
-            ax.axhspan(0,10,color="green")
-            ax.axhspan(10,75,color="yellow")
         
-        elif param=="Temperature_C":
-            ax.set_ylim(0,30)
-            ax1.set_ylim(0,30)
-            ax.axhspan(0,18,color="green")
-            ax.axhspan(18,30,color="red")
-    
-        ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
+    all_sites = list(master['Site'].unique())
+    # default to the 9 creek sites (users can also add Auburn WWTP / Lincoln WWTP from the dropdown)
+    default_9 = [s for s in all_sites if "WWTP" not in s]
+    sites = st.multiselect("Choose sites to compare", all_sites, default=default_9)
 
+    if len(sites) >= 1:
+        filtered = master[master['Site'].isin(sites)].sort_values('Date')
+        fig = px.line(
+            filtered,
+            x='Date',
+            y=param,
+            color='Site',
+            markers=True,
+            title=f"{param} Comparison Across {len(sites)} Sites",
+        )
 
-    
-        sns.lineplot(data=y2,x="Date",y=param,marker="o",color="gray",ax=ax1,label=site2.iloc[-1]['Site'])
-        fig.legend()
-        st.pyplot(fig)
+        if param == "Dissolved_Oxygen_ppm":
+            y_range = [4, 12]
+            bands = [(4, 5, "red"), (5, 7, "yellow"), (7, 12, "green")]
+        elif param == "pH":
+            y_range = [4, 10]
+            bands = [(4, 6.5, "red"), (6.5, 8.5, "green"), (8.5, 10, "red")]
+        elif param == "Conductivity":
+            y_max = max(550, filtered[param].max() + 20)
+            y_range = [0, y_max]
+            bands = [(0, 300, "green"), (300, 500, "yellow"), (500, y_max, "red")]
+        elif param == "Turbidity_NTU":
+            y_max = max(100, filtered[param].max() + 20)
+            y_range = [0, y_max]
+            bands = [(0, 10, "green"), (10, 50, "yellow"), (50, y_max, "red")]
+        else:  # Temperature_C
+            y_range = [0, 30]
+            bands = [(0, 18, "green"), (18, 21, "yellow"), (21, 30, "red")]
+
+        fig.update_layout(
+            yaxis_range=y_range,
+            xaxis=dict(title="Month", dtick="M1", tickformat="%b %Y"),
+            hovermode="x unified",
+            shapes=[
+                dict(xref="paper", yref="y", x0=0, x1=1, y0=y0, y1=y1,                     fillcolor=c, opacity=0.2, layer="below", line_width=0)
+                for y0, y1, c in bands
+            ],
+        )
+        st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.warning("Select at least 1 site to compare.")
+        
     
     
         if param=="DO":
