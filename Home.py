@@ -683,8 +683,8 @@ elif selected_tab == "Comparative analysis":
         
     all_sites = list(master['Site'].unique())
     # default to the 9 creek sites (users can also add Auburn WWTP / Lincoln WWTP from the dropdown)
-    default_9 = [s for s in all_sites if "WWTP" not in s]
-    sites = st.multiselect("Choose sites to compare", all_sites, default=default_9)
+    default_9 = ["Auburn North","Auburn South"]
+    sites = st.multiselect("Choose 2 or more sites to compare", all_sites, default=default_9)
 
     if len(sites) >= 1:
         filtered = master[master['Site'].isin(sites)].sort_values('Date')
