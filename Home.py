@@ -328,6 +328,9 @@ elif selected_tab=="Parameter deep dive":
         </script>""", height=0)
     site=x
     st.write("Site picture")
+    n=False
+    if site=='Gold Hill':
+        n=True
     if site=='Auburn North':
         st.image("Auburn North.png")
     elif site=='Auburn South':
@@ -630,11 +633,13 @@ Thresholds:
 
 
 """,unsafe_allow_html=False)
-    st.warning("""Turbidity of 400 ntu following major storm event October 2025
-        High turbidity is attributed to sediment runoff
-        which was especially evident at the Gold Hill sampling location. The City of Auburn sites, North Ravine and
+    st.warning("""The elevated turbidity result for October is the result of sampling following a major storm event.""")
+    if n:
+        st.warning("""Turbidity of 400 ntu following major storm event October 2025. High turbidity is attributed to sediment runoff
+which was especially evident at the Gold Hill sampling location. The City of Auburn sites, North Ravine and
 Millertown also demonstrated relatively high turbidities. Overall turbidity returned to normal in all subsequent
-sampling events""")
+sampling events.
+        """
     st.space("small")
         
 
@@ -692,8 +697,8 @@ elif selected_tab == "Comparative analysis":
             ax.axhspan(0,200,color="green")
             ax.axhspan(200,400,color="yellow")
         elif param=="Turbidity_NTU":
-            ax.set_ylim(0,75)
-            ax1.set_ylim(0,75)
+            ax.set_ylim(0,max(75,y1['Turbidity_NTU'].max()+1))
+            ax1.set_ylim(0,max(75,y1['Turbidity_NTU'].max()+1))
             ax.axhspan(0,10,color="green")
             ax.axhspan(10,75,color="yellow")
         
